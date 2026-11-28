@@ -8,8 +8,8 @@ import { useProgress } from "./store";
  *
  * Colors come in a light and a dark palette with identical keys. Components
  * resolve the active palette through `useThemeColors()` / `makeThemedStyles()`
- * based on the user's preference (device setting by default, overridable in
- * the profile settings).
+ * based on the user's preference (dark by default; light or the device
+ * setting can be chosen in the profile settings).
  */
 const lightColors = {
   // brand

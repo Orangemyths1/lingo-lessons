@@ -17,9 +17,9 @@ import {
 import { makeThemedStyles, radius, useResolvedScheme, useThemeColors } from "@/lib/theme";
 
 const THEME_OPTIONS: { value: ThemePreference; label: string; icon: string }[] = [
-  { value: "system", label: "Device", icon: "phone-portrait-outline" },
-  { value: "light", label: "Light", icon: "sunny-outline" },
   { value: "dark", label: "Dark", icon: "moon-outline" },
+  { value: "light", label: "Light", icon: "sunny-outline" },
+  { value: "system", label: "Device", icon: "phone-portrait-outline" },
 ];
 
 export default function ProfileScreen() {

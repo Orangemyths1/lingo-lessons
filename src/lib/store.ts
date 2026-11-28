@@ -55,7 +55,7 @@ type ProgressState = {
   dailyXp: number;
   dailyXpDay: string | null;
   onboardingDone: boolean;
-  /** "system" follows the device's light/dark setting. */
+  /** Dark by default; "system" follows the device's light/dark setting. */
   themePreference: ThemePreference;
   courses: Record<string, CourseProgress>;
   /** Per-day activity across courses, for the streak calendar and quests. */
@@ -106,7 +106,7 @@ export const useProgress = create<ProgressState>()(
       dailyXp: 0,
       dailyXpDay: null,
       onboardingDone: false,
-      themePreference: "system",
+      themePreference: "dark",
       courses: {},
       activeDays: {},
 
@@ -210,14 +210,18 @@ export const useProgress = create<ProgressState>()(
     }),
     {
       name: "progress-v2",
+      // v1: the app went dark-first. "system" was the old default, so anyone
+      // still on it moves to dark; an explicit "light" choice is kept.
+      version: 1,
       storage: createJSONStorage(() => AsyncStorage),
-      migrate: (persisted: unknown) => {
+      migrate: (persisted: unknown, version: number) => {
         const old = persisted as Record<string, unknown>;
         if (old.courses) {
+          const theme = (old.themePreference as ThemePreference) ?? "dark";
           return {
             activeDays: {},
-            themePreference: "system" as ThemePreference,
             ...old,
+            themePreference: version < 1 && theme === "system" ? "dark" : theme,
           } as ProgressState;
         }
         // Migrate v1 flat progress → per-course.
@@ -236,7 +240,8 @@ export const useProgress = create<ProgressState>()(
           dailyXp: old.dailyXp ?? 0,
           dailyXpDay: old.dailyXpDay ?? null,
           onboardingDone: old.onboardingDone ?? false,
-          themePreference: (old.themePreference as ThemePreference) ?? "system",
+          themePreference:
+            old.themePreference === "light" ? "light" : ("dark" as ThemePreference),
           activeDays: (old.activeDays as Record<string, DayActivity>) ?? {},
           courses: {
             [DEFAULT_COURSE]: {
