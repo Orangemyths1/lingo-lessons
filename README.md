@@ -30,7 +30,22 @@ From the repo root:
 cd mobile && bun install && bunx expo start
 ```
 
-Add `--web` to open in a browser. Typecheck:
+Add `--web` to open in a browser.
+
+### Android
+
+The app uses a dev client, so build it once, then use `bun start` as usual:
+
+```bash
+bun run android                                  # local build (needs Android Studio / SDK)
+eas build -p android --profile preview           # installable APK, no local SDK needed
+eas build -p android --profile production        # .aab for Google Play
+eas submit -p android --profile production       # uploads to the Play internal track as a draft
+```
+
+`eas submit` for Android needs a Google Play service-account key; see the [EAS Submit docs](https://docs.expo.dev/submit/android/). The app asks for no runtime permissions: microphone, background-audio and storage permissions are blocked in `app.json`.
+
+Typecheck:
 
 ```bash
 cd mobile && bunx tsc --noEmit

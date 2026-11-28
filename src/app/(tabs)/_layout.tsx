@@ -1,12 +1,16 @@
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import React from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useResolvedScheme, useThemeColors } from "@/lib/theme";
 
 export default function TabsLayout() {
   const colors = useThemeColors();
   const scheme = useResolvedScheme();
+  // Fixed 84pt fit the iPhone home indicator but clipped labels behind
+  // Android's 3-button nav bar; size from the real bottom inset instead.
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
@@ -19,7 +23,8 @@ export default function TabsLayout() {
           backgroundColor: colors.background,
           borderTopWidth: 2,
           borderTopColor: colors.neutral200,
-          height: 84,
+          height: 60 + Math.max(insets.bottom, 8),
+          paddingBottom: Math.max(insets.bottom, 8),
           paddingTop: 6,
         },
       }}
